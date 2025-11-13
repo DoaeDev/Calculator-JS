@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Calcule</title>
+</head>
+<style>
+    .container{
+        width: 300px;
+        margin: 130px auto;
+       animation: doae 0.8s ease-out;
+        padding: 25px;
+        border: none;
+        border-radius: 10px;
+      background: linear-gradient(to right, navy, purple);
+
+    }
+    input{
+        width: 100%;
+        height: 60px;
+        font-size: 20px;
+        text-align: right;
+        justify-content: right;
+        margin-bottom: 30px;
+        border-radius:6px ;
+        border: none;
+         transition: 0.3s all;
+         outline: none;
+        background-color: rgb(255, 255, 255);
+        
+
+    }
+    
+   
+    .button-calc{
+        display: grid;
+        grid-template-columns:repeat(4, 1fr) ;
+        grid-gap:10px;
+        
+       
+        
+    }
+    h1{
+        text-align: center;
+        justify-content: center;
+        text-decoration: underline;
+        color:wheat;
+        font-size: bold;
+        font-family:Georgia, 'Times New Roman', Times, serif ;
+        transition: all 0.3ms ease-in-out;
+    }
+    h1:hover{
+        color: pink;
+        transform: scale(1.1);
+        cursor: pointer;
+        box-shadow: 0 8px rgba(156, 156, 156, 0.3);
+    }
+
+button{
+    background-color: rgb(248, 242, 233);
+    border: none;
+    height: 40px;
+    font-size: 20px;
+    border-radius: 8px;
+    box-shadow: 2px 2px 6px pink;
+    cursor: pointer;
+     transition: all 0.2s ease;
+}
+
+body{
+    background-color:rgb(18, 17, 47) ;
+    box-sizing: border-box;
+}
+
+ button:hover {
+        background-color: pink;
+        transform: translateY(-3px);
+        box-shadow: 0 8px rgba(156, 156, 156, 0.3);
+    }
+
+  
+
+    @keyframes doae {
+        from {
+            opacity: 0;
+            transform: translateY(-60px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+  
+</style>
+<body>
+    <h1>Calculator </h1>
+    <div class="container">
+     
+        <input type="text" id="result"  readonly>
+        <div class="button-calc " >
+        <button>7</button>
+        <button >8</button>
+        <button  >9</button>
+        <button >DEL</button>
+        <button >4</button>
+        <button >5</button>
+        <button >6</button>
+        <button >*</button>
+        <button >1</button>
+        <button > 2</button>
+        <button >3</button>
+        <button >-</button>
+        <button >.</button>
+        <button >0</button>
+        <button >+</button>
+        <button >/</button>
+        <button style=" background: linear-gradient(to right, navy, purple); color: aliceblue;">RESET</button>
+        <button  style=" background: linear-gradient(to right, rgb(255, 0, 21), rgb(80, 13, 36)); color: aliceblue;" >=</button>
+       
+        </div>
+    </div>
+   <script>
+    let button = document.querySelectorAll(".button-calc button") ;
+    let input = document.getElementById("result");
+    button.forEach(btn =>{
+         btn.addEventListener('click',()=>{
+            let value = btn.textContent;
+            if(value =='RESET'){
+                input.value='';
+            }
+            else if(value == "DEL"){
+                input.value = input.value.slice(0,-1)
+            }else if(value == '='){
+                input.value = eval(input.value);
+            }
+            else{
+                input.value+=value;
+            }
+         });
+    });
+   </script> 
+</body>
+</html>
